@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet" />
+  <title>Portal Operator BIPA Unpad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+
+  <main id="loginPage" class="login-page">
+    <section class="login-shell">
+      <div class="brand-panel">
+        <div class="brand-mark">BIPA</div>
+        <p class="eyebrow">Pusat Bahasa FIB Universitas Padjadjaran</p>
+        <h1>Portal Operator</h1>
+        <p class="brand-text">Kelola database BIPA berdasarkan struktur Excel asli, ditambah modul review placement test.</p>
+        <div class="feature-list">
+          <div class="feature-item"><span></span>Login operator divalidasi langsung di Apps Script.</div>
+          <div class="feature-item"><span></span>Semua data dibaca dan diedit dari Google Sheet utama.</div>
+          <div class="feature-item"><span></span>Portal siap dipasang di GitHub Pages dan iframe WordPress.</div>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-card-header">
+          <p class="eyebrow dark">Akses internal</p>
+          <h2>Masuk Operator</h2>
+          <p>Password tidak disimpan di GitHub. Password dicek oleh Apps Script melalui Script Properties.</p>
+        </div>
+
+        <div id="configWarning" class="alert alert-warning" hidden>
+          URL Apps Script belum dikonfigurasi di <strong>config/endpoints.js</strong>.
+        </div>
+
+        <form id="loginForm" class="login-form" autocomplete="off">
+          <label class="field">
+            <span>Password Operator</span>
+            <div class="password-wrap">
+              <input id="operatorPassword" type="password" placeholder="Masukkan password operator" minlength="4" required />
+              <button type="button" id="togglePassword" class="ghost-btn">Lihat</button>
+            </div>
+          </label>
+          <button id="loginSubmit" type="submit" class="primary-btn">Masuk ke Portal</button>
+          <p id="loginMessage" class="form-message" role="status"></p>
+        </form>
+
+        <div id="sessionBox" class="session-box" hidden>
+          <div>
+            <strong>Sesi aktif</strong>
+            <p id="sessionText">Operator sudah masuk.</p>
+          </div>
+          <div class="session-actions">
+            <button id="continueBtn" class="primary-btn small" type="button">Lanjut</button>
+            <button id="logoutBtnLogin" class="secondary-btn small" type="button">Keluar</button>
+          </div>
+        </div>
+
+        <footer class="login-footer">
+          <span id="apiStatus">Memeriksa koneksi API...</span>
+          <span>© <span id="year"></span> BIPA Unpad</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <main id="appPage" class="app-page" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="mini-mark">BIPA</div>
+        <div>
+          <strong>Portal Operator</strong>
+          <span id="operatorName">Operator BIPA</span>
+        </div>
+      </div>
+      <nav id="sidebarNav" class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <button id="refreshBtn" class="secondary-btn full" type="button">Refresh Data</button>
+        <button id="logoutBtnApp" class="danger-btn full" type="button">Keluar</button>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow dark" id="pageKicker">Dashboard</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="topbar-actions">
+          <span id="lastSync" class="sync-text">Belum tersinkron</span>
+        </div>
+      </header>
+
+      <section id="dashboardView" class="content-view"></section>
+      <section id="tableView" class="content-view" hidden></section>
+    </section>
+  </main>
+
+  <div id="modalOverlay" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow dark" id="modalKicker">Form</p>
+          <h3 id="modalTitle">Edit Data</h3>
+        </div>
+        <button id="modalClose" class="icon-btn" type="button">×</button>
+      </div>
+      <form id="rowForm" class="modal-body"></form>
+      <div class="modal-foot">
+        <button id="modalCancel" class="secondary-btn" type="button">Batal</button>
+        <button id="modalSave" class="primary-btn small" type="button">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
